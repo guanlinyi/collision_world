@@ -1,0 +1,3 @@
+# Only camera and pose use OpenCV. The numerical benchmark uses the standard library.
+numpy>=2.2,<3
+opencv-python-headless>=4.11,<6

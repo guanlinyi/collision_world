@@ -1,0 +1,112 @@
+{
+  "development": {
+    "sha256": "62a6f6ec6b901c3b2a569176e582e3d2e40c5c5a52bd8fadd367a7fd5c05947f",
+    "bytes": 809284,
+    "methods": [
+      "axle",
+      "once",
+      "repeated"
+    ],
+    "films": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L",
+      "M",
+      "N"
+    ]
+  },
+  "transfer": {
+    "sha256": "da38586b88038448130633853b99b14ec475a1cf8ecd00e60dad90990bfb3812",
+    "bytes": 115811,
+    "methods": [
+      "axle",
+      "once",
+      "repeated"
+    ],
+    "films": [
+      "O",
+      "P",
+      "Q",
+      "R"
+    ]
+  },
+  "repair": {
+    "sha256": "ea76f064fbf344297db1b47f3644d7e1ae3a84ac68a4c92c6fdf11f57cbf25a9",
+    "bytes": 78154,
+    "methods": [
+      "once",
+      "repeated"
+    ],
+    "films": [
+      "Q",
+      "R"
+    ]
+  },
+  "subtle": {
+    "sha256": "b90613ff7e893c6e88f4108e4f6eb63d905fd02b8e900aaf8c5a7ce50a88415a",
+    "bytes": 153002,
+    "methods": [
+      "once",
+      "repeated"
+    ],
+    "films": [
+      "S",
+      "T",
+      "U",
+      "V"
+    ]
+  },
+  "extension": {
+    "sha256": "0097947b2c8efbd91c37115cfcc9c4a843289866ce60162170a2d9b0d90c84f1",
+    "bytes": 156118,
+    "methods": [
+      "once",
+      "repeated"
+    ],
+    "films": [
+      "W",
+      "X",
+      "Y",
+      "Z"
+    ]
+  },
+  "stress": {
+    "sha256": "e9fe298341312fef70c6bfcbe7f674dd0030936ebf5051558ce6b3841c7a9944",
+    "bytes": 152820,
+    "methods": [
+      "once",
+      "repeated"
+    ],
+    "films": [
+      "AA",
+      "AB",
+      "AC",
+      "AD"
+    ]
+  },
+  "combined": {
+    "sha256": "63bd67839f03225eafccab55d9934bfce58a601cda47bcf0b8ede75258b36d19",
+    "bytes": 308832,
+    "methods": [
+      "once",
+      "repeated",
+      "aligned",
+      "standing"
+    ],
+    "films": [
+      "AE",
+      "AF",
+      "AG",
+      "AH"
+    ]
+  }
+}

@@ -4,6 +4,20 @@
 
 A research project exploring **how images can reveal the spatial relationship and contact between two vehicles**. One route learns vehicle relations and events from **V-JEPA visual features**; the other explicitly estimates **3D state from image contours and known geometry**. Training, inference, single-frame optimization and a local viewer make it possible to inspect the evidence from RGB images and masks through poses to contact distances.
 
+## New · Estimating 3D poses without supplied camera calibration
+
+On the same frame, with the same camera estimate and contours, fitting two boxes gave a relative position error of 54.00 cm. Using measured profiles of the two known vehicles reduced it to 3.47 cm. [Compare projections and run the examples](estimate_geometry/from_video/README.en.md).
+
+The video tests also require the exact first contact or an explicit near miss. With known vehicle profiles, marking spacing and restricted motion assumptions, 14 existing recordings of 12 drives passed. On two other road sections the result dropped to 2/4. Using the solid road boundaries recovered the two failures. Four subsequent drives also passed. The conservative decision still abstained on all four difficult light-contact and near-miss trials. See [grouped results and scoring rules](estimate_geometry/from_video/benchmark/README.en.md), including the original failures.
+
+At the repository root, Python 3.10+ can rescore the saved 3D boxes and contact decisions. The new examples run independently of the calibrated replays below. Full video detection and tracking are outside this release.
+
+```bash
+python -S -B estimate_geometry/from_video/benchmark/score.py
+python -m pip install -r estimate_geometry/from_video/requirements.txt
+python -m estimate_geometry.from_video.pose.demo --check
+```
+
 **Start with the complete replay: once the data is downloaded, Python's standard library is enough to view two 80-frame clips.** No GPU, CARLA server or external model is needed. The viewer displays saved results; training and optimization have separate entry points.
 
 ## Start with the code walkthrough
@@ -47,7 +61,7 @@ git lfs pull
 python -S -B start_full_replay.py
 ```
 
-Initial download time depends on your connection. Source, selected data and showcase materials total approximately **458 MB**, including about 408 MB for 160 original RGB images. Git history and the local LFS cache require additional space. RGB images, selected NPZ data and the personal historical small checkpoints use Git LFS; cloning as above is the recommended way to obtain the complete data.
+Initial download time depends on your connection. Source, selected data and showcase materials total approximately **464 MB**, including about 408 MB for 160 original RGB images. Git history and the local LFS cache require additional space. RGB images, selected NPZ data and the personal historical small checkpoints use Git LFS; cloning as above is the recommended way to obtain the complete data.
 
 Open either page in your browser:
 
@@ -124,7 +138,7 @@ Use a **new output directory** for every command that writes results; change the
 | Observation recomputation | Re-selecting cached SAM candidates reproduces the mask pixel for pixel; actual RGB processing yields 463 contour points and 248 gradient candidates with matching fields and values; the SAM neural network was not rerun |
 | Training/inference in both routes | Small CPU training, save/load and inference checks pass on synthetic inputs; historical geometry checkpoints run on the real, previously seen 35-view subset. Full historical training scores were not reproduced |
 
-The main current assumptions are **known assets, identities, camera calibration, ground and priors**. Some offline variants also use future RGB templates. The latest core was recomputed for only the frame listed above; the complete clips display existing results. Official-weight V-JEPA RGB extraction, SAM neural inference, full-clip recomputation, real-road accident recognition and cross-scene generalization were not completed in this acceptance round. Geometric contact is distinct from accident recognition, and the evidence does not support a general accident accuracy claim. See [validation records](docs/VALIDATION.md) for evidence and outstanding work.
+The calibrated replays of cases 07 and 11 assume **known assets, identities, camera calibration, ground and priors**. Some offline variants also use future RGB templates. The calibrated contour solver was recomputed for only the frame listed above; the complete clips display existing results. Official-weight V-JEPA RGB extraction, SAM neural inference, full-clip recomputation, real-road accident recognition and cross-scene generalization were not completed in the validation of the two calibrated replays. Geometric contact is distinct from accident recognition, and the evidence does not support a general accident accuracy claim. See [validation records](docs/VALIDATION.md) for evidence and outstanding work.
 
 ## Repository map
 
@@ -134,8 +148,9 @@ collision_world/
 ├── start_replay.py             Lightweight numerical replay entry
 ├── learn_relations/            Relations, contact and events from V-JEPA features
 ├── estimate_geometry/          Historical SurfaceNet training/inference and small checkpoints
+│   ├── from_video/            Camera and vehicle poses, motion evidence and joint scoring
 │   ├── observe_structure/     SAM candidate selection and actual RGB edge extraction
-│   └── refine_contours/       Latest explicit single-frame contour optimization
+│   └── refine_contours/       Calibrated single-frame contour optimization
 ├── inspect_predictions/       Web viewers, replay servers and independent checks
 ├── datasets/                  CARLA replay data, real subset and recording tools
 ├── docs/                      Validation evidence, provenance/release notes and screenshots

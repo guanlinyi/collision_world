@@ -1,5 +1,7 @@
 # 从准备好的二维观测估计三维状态
 
+要从路面图估计相机、对照两种车身外形或核对整段录像的碰撞时刻，请看[无外部标定的几何与运动示例](from_video/README.md)。下文介绍早期的 SurfaceNet 路线。
+
 个人研究历史路线：64×64 RGB裁剪＋原生实例mask＋相机标定＋身份＋已保存上游proposal → SurfaceNet可见表面坐标/面分类/不确定性 → 多视图刚体拟合 → 因果状态更新 → 三维盒与覆盖/接触评价。它不是任意裸视频的端到端重建器；参考真值只由训练与显式评价读取。
 
 `personal_checkpoint`携带个人历史SurfaceNet、uncertainty权重与资产尺寸/分类器和噪声参数。它们是原个人研究产物的只读副本，来源哈希见总清单，没有假装重新训练得到它们。`datasets/carla_surface_sample/prepared_sample`是原CARLA训练episode0最早3步、双车6状态/35有效视图的真实裁剪子集；已有proposal与native mask是强输入条件，且这是已见训练片段，不能用它证明泛化。

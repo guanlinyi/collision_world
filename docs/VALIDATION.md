@@ -1,5 +1,20 @@
 # 本轮验收范围
 
+## 2026-12-13｜单相机示例与评测
+
+[运行方法](../estimate_geometry/from_video/README.md) · [分组结果和误差标准](../estimate_geometry/from_video/benchmark/README.md)
+
+在 Windows 上使用 Python 3.10、NumPy 2.2.6、OpenCV 4.11.0 和 Python 3.12、NumPy 2.4.6、OpenCV 5.0.0 分别运行新模块的 CPU 测试。单图相机和车位求解在预测完成后才与参考比较。四线恢复示例从六片各 12 次已提取的线与相对旋转重算，72 次高度与原实验输出一致，离地高度的最大绝对误差约 0.306 厘米。
+
+逐帧核对公开数值与原评分，包括车心、方向、光轴深度、两车相对位置、四侧边界、目标时刻覆盖及四种判法。保留换路初测的无相机结果、事后修复和未决。这里只复算保存的录像预测，未从头重跑整套录像检测、分割和运动恢复。原标定回放的验收范围见下文。
+
+```sh
+python -m unittest discover -s estimate_geometry/from_video -t estimate_geometry
+python -S -B -m unittest discover -s estimate_geometry/from_video/benchmark
+```
+
+## 2026-11-15｜标定回放及早期训练与推理
+
 整理日期：2026-11-15。验证以Windows上的项目授权Python环境为准，已测Python3.12.0、NumPy2.4.6、SciPy1.17.1、Torch2.7.1+cu126。以下小型学习计算使用CPU，没有新训练GPU大模型；全新安装、Linux与Orin尚未验收。
 
 ## 已执行并通过
