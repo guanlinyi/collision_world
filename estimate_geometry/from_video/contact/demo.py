@@ -38,6 +38,8 @@ def main():
     for name, previous, status in [
         ("micro_1", "clear", "supported"),
         ("micro_2", "unknown", "competing explanations"),
+        ("review_AH", "unknown", "supported"),
+        ("transfer_AJ", "unknown", "supported"),
     ]:
         answer = decide(samples[name], previous, status)
         print(f"{name:13} {previous} -> {answer}")

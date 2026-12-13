@@ -30,12 +30,15 @@ The entries count clips passing both geometry and the exact contact decision. Th
 | extension · W–Z | A 1.70 m shift along the road, then a different road with similar markings | — | 4/4 | 4/4 | 4/4 |
 | stress · AA–AD | Reuse the approach from S–V, vary throttle after the encounter | — | 4/4 | 3/4 | 0/4 |
 | combined · AE–AH | Repeat the weak-contact setup at the two sites from W–Z | — | 3/4 | 3/4 | 0/4 |
+| shifted · AI–AJ | Move both cars and the camera 2 m along the road from AG and AH, then drive again | — | 1/2 | 1/2 | 0/2 |
 
 C and E show the same drive with different lens settings, as do D and F. A–N represent 12 distinct drives. A drive passes only if all renderings pass. Q and R informed the repair, whereas W–Z are four subsequent drives. For S–V the conservative policy abstained four times despite all four clips passing geometry. Keep the cohorts separate. They do not estimate real-road performance.
 
 **How can later actions affect the verdict?** AA–AD match S–V in both vehicles’ simulated poses through step 42. At steps 43–48 only, the rear vehicle has slightly more throttle and the front vehicle slightly less. Each group has two first contacts at step 40. For AB the repeated-height version passes geometry but abstains on contact. The comparison exposes sensitivity to later actions and measurement error. The four variants share their earlier approaches with the prior group.
 
 **Can accurate boxes settle a weak contact?** In four new drives on previously seen roads, AE, AF and AG were near misses. AH had a contact at step 40. All four methods passed geometry on all four recordings, correctly identified the three near misses and abstained on AH.
+
+**Two new drives.** The table retains the original procedure. AH in `combined` was used for diagnosis. On AI and AJ in `shifted`, both procedures submitted answers before scoring. Both correctly reported a near miss on AI. On AJ the baseline abstained and the revised procedure recovered the contact at step 40. Both clips passed geometry. Run `python -m estimate_geometry.from_video.contact.review` for the [separate motion comparison](../contact/README.en.md) with the repeated-height poses fixed.
 
 ## Acceptance criteria
 

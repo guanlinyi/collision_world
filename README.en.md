@@ -10,12 +10,15 @@ On the same frame, with the same camera estimate and contours, fitting two boxes
 
 The video tests also require the exact first contact or an explicit near miss. With known vehicle profiles, marking spacing and restricted motion assumptions, 14 existing recordings of 12 drives passed. On two other road sections the result dropped to 2/4. Using the solid road boundaries recovered the two failures. Four subsequent drives also passed. The conservative decision still abstained on all four difficult light-contact and near-miss trials. See [grouped results and scoring rules](estimate_geometry/from_video/benchmark/README.en.md), including the original failures.
 
+A light contact exposed an unnecessary sampling requirement. We moved the setup 2 m along the same road and recorded two more drives. Before opening the labels we saved both sets of predictions. The baseline correctly reported the near miss but abstained on the contact. Checking only the required observations recovered the first contact at step 40. [Reproduce this comparison](estimate_geometry/from_video/contact/README.en.md).
+
 At the repository root, Python 3.10+ can rescore the saved 3D boxes and contact decisions. The new examples run independently of the calibrated replays below. Full video detection and tracking are outside this release.
 
 ```bash
 python -S -B estimate_geometry/from_video/benchmark/score.py
 python -m pip install -r estimate_geometry/from_video/requirements.txt
 python -m estimate_geometry.from_video.pose.demo --check
+python -m estimate_geometry.from_video.contact.review
 ```
 
 **Start with the complete replay: once the data is downloaded, Python's standard library is enough to view two 80-frame clips.** No GPU, CARLA server or external model is needed. The viewer displays saved results; training and optimization have separate entry points.

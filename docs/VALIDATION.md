@@ -8,9 +8,12 @@
 
 逐帧核对公开数值与原评分，包括车心、方向、光轴深度、两车相对位置、四侧边界、目标时刻覆盖及四种判法。保留换路初测的无相机结果、事后修复和未决。这里只复算保存的录像预测，未从头重跑整套录像检测、分割和运动恢复。原标定回放的验收范围见下文。
 
+[补充对照](../estimate_geometry/from_video/contact/README.md)固定重复测高的三维结果。AH 原片用于诊断。AI、AJ 在同车道前移 2 米后各自重新驾驶，原法和补算均在对照仿真结果前保存。两段在相机坐标下的车心最大误差 2.923 厘米、两车相对位置最大误差 1.792 厘米、朝向最大误差 0.363°。原法联合通过 1/2，补算后 2/2，保守判法 0/2。只有 AJ 触发补算。两个接触样本均用到首碰之后的运动。
+
 ```sh
 python -m unittest discover -s estimate_geometry/from_video -t estimate_geometry
 python -S -B -m unittest discover -s estimate_geometry/from_video/benchmark
+python -m estimate_geometry.from_video.contact.review
 ```
 
 ## 2026-11-15｜标定回放及早期训练与推理

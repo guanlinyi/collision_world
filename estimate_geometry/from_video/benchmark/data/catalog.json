@@ -108,5 +108,17 @@
       "AG",
       "AH"
     ]
+  },
+  "shifted": {
+    "sha256": "d834ef3a89502160449f79bca03687fc4008e8d1413181dce5903fcba578f9d7",
+    "bytes": 77816,
+    "methods": [
+      "once",
+      "repeated"
+    ],
+    "films": [
+      "AI",
+      "AJ"
+    ]
   }
 }

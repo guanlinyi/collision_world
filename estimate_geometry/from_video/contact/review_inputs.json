@@ -1,0 +1,16 @@
+{
+  "combined": {
+    "AH": {
+      "sample": "review_AH",
+      "launch": 37,
+      "motion_status": "supported"
+    }
+  },
+  "shifted": {
+    "AJ": {
+      "sample": "transfer_AJ",
+      "launch": 37,
+      "motion_status": "supported"
+    }
+  }
+}

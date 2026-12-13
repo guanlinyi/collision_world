@@ -14,8 +14,8 @@ import numpy as np
 LABELS = ("clear", "+2", "+3")
 FIRST_STEPS = (0, 2, 3)
 UNKNOWN = "unknown"
-LATE = ((10, 14, 28, 52), (11, 15, 29, 53))
-PHASES = (*range(7), 10, 11, 14, 15, 28, 29, 52, 53)
+LATE = ((10, 14, 28, 52), (11, 15, 29, 53), (13, 27, 51))
+PHASES = (*range(7), 10, 11, 13, 14, 15, 27, 28, 29, 51, 52, 53)
 # [rear, front] at approach and at launch, in cm per step.
 REFERENCE = np.array(
     [30.567825454481103, 17.78720238295558, 30.592804764177465, 19.536538095986298]
@@ -80,16 +80,23 @@ def _late_covariance(steps):
         [[0.40872720247, 0.08488424634], [0.08488424634, 0.14193905005]]
     ) + 0.28**2 * np.eye(2)
     time = np.array(steps) / 50
+    count = len(steps)
     return (
-        np.kron(np.eye(4), local)
-        + np.kron(np.ones((4, 4)), common)
+        np.kron(np.eye(count), local)
+        + np.kron(np.ones((count, count)), common)
         + np.kron(np.outer(time, time), np.diag([0.45**2, 0.9**2]))
     )
 
 
 @lru_cache(maxsize=1)
 def _bank():
-    rows = np.loadtxt(Path(__file__).with_name("responses.csv"), delimiter=",", skiprows=1)
+    fields = ["profile", "first", "control"] + [
+        f"{car}_{phase}_cm" for phase in PHASES for car in ("rear", "front")
+    ]
+    with Path(__file__).with_name("responses.csv").open(encoding="utf-8") as stream:
+        if stream.readline().strip().split(",") != fields:
+            raise ValueError("Unexpected reference sample times")
+        rows = np.loadtxt(stream, delimiter=",")
     profile, first, control = rows[:, :3].T
     left = np.flatnonzero(np.diff(profile) == 0)
     widths = control[left + 1] - control[left]
@@ -110,22 +117,27 @@ def _whiten(error, covariance):
     return np.linalg.solve(np.linalg.cholesky(covariance), error.T).T
 
 
-def _integral(center, scale, base):
+def _integral(center, scale, base, residual_count):
     """Independent check of the 64-midpoint integral, up to a common factor.
 
-    For fourteen residuals the kernel is (1+x²)^(-19/2). Substituting
-    q=(1+x/sqrt(1+x²))/2 yields a Beta(9,9) integral. Its CDF is a finite
-    binomial sum. Reflect positive intervals to avoid subtracting near 1.
+    With n residuals, substitute q=(1+x/sqrt(1+x²))/2 into the kernel
+    (1+x²)^(-(n+5)/2). This yields Beta(n/2+2, n/2+2), computed by a
+    finite binomial sum. Reflect positive intervals to avoid cancellation.
     """
+
+    order = residual_count // 2 + 2
+    degree = 2 * order - 1
 
     def cdf(x):
         q = (1 + x / np.hypot(1, x)) / 2
-        return sum(comb(17, k) * q**k * (1 - q) ** (17 - k) for k in range(9, 18))
+        return sum(
+            comb(degree, k) * q**k * (1 - q) ** (degree - k) for k in range(order, degree + 1)
+        )
 
     lo = -center / scale
     hi = (1 - center) / scale
     mass = np.where(lo > 0, cdf(-lo) - cdf(-hi), cdf(hi) - cdf(lo))
-    return (base / 5) ** -9.5 * scale * mass
+    return (base / 5) ** (-(residual_count + 5) / 2) * scale * mass
 
 
 def _rank(mass, widths, first):
@@ -165,7 +177,7 @@ def _fit(observed, steps, late_cm):
     early, positions, left, widths, first = _bank()
     expected = positions[:, [PHASES.index(t) for t in steps]]
     corrected = late_cm - [-0.15435256395, 0.45564724904]
-    late_error = (expected - corrected).reshape(len(early), 8)
+    late_error = (expected - corrected).reshape(len(early), 2 * len(steps))
     error = np.column_stack(
         [_whiten(early - observed, EARLY_COV), _whiten(late_error, _late_covariance(steps))]
     )
@@ -179,7 +191,7 @@ def _fit(observed, steps, late_cm):
     scale = np.sqrt(base / length2)
     history = tuple(_history(origin, direction, steps, widths, first))
     best, support = history[-1].best, history[-1].support
-    check, exact = _rank(_integral(center, scale, base), widths, first)
+    check, exact = _rank(_integral(center, scale, base, error.shape[1]), widths, first)
 
     # Nearest individual trajectory can disagree with integrated class support.
     closest = origin + np.clip(center, 0, 1)[:, None] * direction
@@ -223,9 +235,9 @@ def estimate(observation: dict) -> Evidence:
         if not (0 <= yaw <= 2 and 0 <= lateral <= 20):
             return Evidence(UNKNOWN, "outside motion family")
         steps = tuple(observation["late_steps"])
-        if steps not in LATE:
+        if steps not in LATE or any(type(t) is not int for t in steps):
             return Evidence(UNKNOWN, "unsupported sample times")
-        late = _array(observation["late_cm"], (4, 2))
+        late = _array(observation["late_cm"], (len(steps), 2))
         if ("chords_mm" in observation) == ("second_differences_mm" in observation):
             return Evidence(UNKNOWN, "supply exactly one early observation")
         if "chords_mm" in observation:

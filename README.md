@@ -10,12 +10,15 @@
 
 整段录像还要判断撞没撞、第一次在哪一帧撞。原有 14 段录像对应 12 次驾驶，给定车型、标线间距和运动条件后，联合检查通过 14/14。换两个路段只过 2/4。补上两侧实线提供的约束后，除了原失败的两段，另录的四段也都通过了。轻碰仍有难点，四段专门测试轻碰和擦过的录像在保守判断下全部拿不准。[分组结果和评分标准](estimate_geometry/from_video/benchmark/README.md)保留原始失败。
 
+一次轻碰暴露了取帧问题。把车和相机沿同一条路前移 2 米，再开两次，先保存预测再核对仿真记录。原方法只答对了没碰的那次。改为检查计算实际需要的画面后，也找到了另一次在第 40 步发生的轻碰。[复算两次驾驶](estimate_geometry/from_video/contact/README.md)。
+
 在仓库根目录用 Python 3.10+ 即可复算已保存的三维框和碰撞答案。新示例独立于下方的标定回放，完整录像的检测和跟踪还未打包。
 
 ```bash
 python -S -B estimate_geometry/from_video/benchmark/score.py
 python -m pip install -r estimate_geometry/from_video/requirements.txt
 python -m estimate_geometry.from_video.pose.demo --check
+python -m estimate_geometry.from_video.contact.review
 ```
 
 **最快体验：下载完整数据后，只用 Python 标准库就能打开两段各 80 帧的完整回放。** 无需 GPU、CARLA 服务或外部模型；页面展示已有结果，重新训练和重新求解有各自入口。

@@ -63,6 +63,28 @@ class TestMotion(unittest.TestCase):
         self.assertEqual((result.best, result.nearest), ("+3", "+3"))
         self.assertEqual(result.candidate, "unknown")
 
+    def test_three_later_measurements_recover_contact(self):
+        observation = self.samples["review_AH"]
+        evidence = estimate(observation)
+        self.assertEqual(evidence.candidate, "+3")
+        self.assertEqual([row.through for row in evidence.history], [6, 13, 27, 51])
+        self.assertEqual([row.best for row in evidence.history], ["clear", "clear", "+3", "+3"])
+        expected = [0.2713583033, 0.3732234351, 0.7816371616, 0.9687721948]
+        np.testing.assert_allclose(
+            [row.support for row in evidence.history], expected, rtol=0, atol=1e-8
+        )
+        self.assertAlmostEqual(evidence.analytic_support, 0.9687704784, delta=1e-8)
+        self.assertEqual(decide(observation, "unknown", "competing explanations"), "+3")
+
+    def test_missing_or_reordered_measurements_cannot_replace_a_schedule(self):
+        observation = self.samples["review_AH"]
+        for steps in ([9, 27, 51], [13, 27, 27], [27, 13, 51], [13, 27], [13, 27, 51, 52]):
+            with self.subTest(steps=steps):
+                changed = dict(observation, late_steps=steps)
+                self.assertEqual(estimate(changed).candidate, "unknown")
+        incomplete = dict(observation, late_cm=observation["late_cm"][:2])
+        self.assertEqual(estimate(incomplete).candidate, "unknown")
+
     def test_constant_motion_cancels(self):
         trace = np.array([[0, 2, 5, 8, 13, 21, 34, 55]])
         np.testing.assert_allclose(_chord(trace), _chord(trace + 3 * np.arange(8) - 50))

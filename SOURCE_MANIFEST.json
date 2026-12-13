@@ -30,13 +30,13 @@
     },
     {
       "path": "README.en.md",
-      "bytes": 15672,
-      "sha256": "2c9e8a756a63f7013dfe779bfb6266c6e86c76d5fd4521ef378ce32261eb710c"
+      "bytes": 16158,
+      "sha256": "ade0fc773627edf4e853d29ae7adaa363dfc53c4a8baf1573db40a5e297010f1"
     },
     {
       "path": "README.md",
-      "bytes": 13550,
-      "sha256": "cee8ec313276c0cc31bb379d650dbdffc2d5a5d5003fc52410880f64e6dfa9ff"
+      "bytes": 13948,
+      "sha256": "be28745da9efe277f09ae67fb4e44ce9501e496ef71ac4d92e400a66ad471a08"
     },
     {
       "path": "datasets/README.md",
@@ -10610,8 +10610,8 @@
     },
     {
       "path": "docs/VALIDATION.md",
-      "bytes": 6865,
-      "sha256": "cb21478f864e88fdbc6c1000fa487d67092a1cc3353c498a58465c7579d6233a"
+      "bytes": 7425,
+      "sha256": "0bff940c08e2327d4faf0bc49418084197c85840234604ed3892a00a6e3e56b0"
     },
     {
       "path": "docs/code/finalize_inventory.py",
@@ -10920,13 +10920,13 @@
     },
     {
       "path": "estimate_geometry/from_video/README.en.md",
-      "bytes": 4602,
-      "sha256": "bed5c1c66aa20386d823322a4ea6d3078878a0f7593b217ff7a40c3d6225136b"
+      "bytes": 5211,
+      "sha256": "8211fac798ffd02c9f6ffbff86390b3a4a276d1ae121fd0fd0fc37cf68b7dd80"
     },
     {
       "path": "estimate_geometry/from_video/README.md",
-      "bytes": 4550,
-      "sha256": "34b145976d93ae8c6dc99a4d08f2b760f726e53039949d2c34be756eef10354a"
+      "bytes": 5145,
+      "sha256": "d2ed888f8128c656c5620d359846e3587e09fcf8bd13d150968d8a606152819b"
     },
     {
       "path": "estimate_geometry/from_video/__init__.py",
@@ -10935,13 +10935,13 @@
     },
     {
       "path": "estimate_geometry/from_video/benchmark/README.en.md",
-      "bytes": 7505,
-      "sha256": "ae8fd979c3043e98a4c2122db2be99a8dcb8486336017acab2591a38e11d6d64"
+      "bytes": 8137,
+      "sha256": "d10491f78d864ccc721e74a7b27b37b98d1aa8c7de6a34b99f7f4ce0a2110dcf"
     },
     {
       "path": "estimate_geometry/from_video/benchmark/README.md",
-      "bytes": 7247,
-      "sha256": "418568fa6d23c0ae8be322d591b94e112a6d824df0262a07cf3dd84defe0eb66"
+      "bytes": 7869,
+      "sha256": "f1460b0b98f007c3d29f7c03b2cfa3070f3eccac7d0d26731faf289a92c52315"
     },
     {
       "path": "estimate_geometry/from_video/benchmark/__init__.py",
@@ -10950,8 +10950,8 @@
     },
     {
       "path": "estimate_geometry/from_video/benchmark/data/catalog.json",
-      "bytes": 1860,
-      "sha256": "b27232b092c41c582ae1e92dd24bd7165c6ec586e93d912bdb82381f012b39a3"
+      "bytes": 2081,
+      "sha256": "599a2ed04074b4210354ee62cc73ba7f62e809f9ec2f51d0ee14271fc8116dc5"
     },
     {
       "path": "estimate_geometry/from_video/benchmark/data/combined.json.gz",
@@ -10972,6 +10972,11 @@
       "path": "estimate_geometry/from_video/benchmark/data/repair.json.gz",
       "bytes": 78154,
       "sha256": "ea76f064fbf344297db1b47f3644d7e1ae3a84ac68a4c92c6fdf11f57cbf25a9"
+    },
+    {
+      "path": "estimate_geometry/from_video/benchmark/data/shifted.json.gz",
+      "bytes": 77816,
+      "sha256": "d834ef3a89502160449f79bca03687fc4008e8d1413181dce5903fcba578f9d7"
     },
     {
       "path": "estimate_geometry/from_video/benchmark/data/stress.json.gz",
@@ -11075,13 +11080,13 @@
     },
     {
       "path": "estimate_geometry/from_video/contact/README.en.md",
-      "bytes": 5494,
-      "sha256": "82d215976d9983ff7599d6ef0e0bcfb9de285fd98571b2f86ede280ae0ef332c"
+      "bytes": 6892,
+      "sha256": "2b6d9a003e41c290e86686ded460377bac810351e3a5a5a88c73fdf4bd943169"
     },
     {
       "path": "estimate_geometry/from_video/contact/README.md",
-      "bytes": 5021,
-      "sha256": "0fd4790ded7aa64b9fcaafec78950365e377cb1567e3e99c9544164a4d09c9c9"
+      "bytes": 6544,
+      "sha256": "f2c44eb7e89eb6a833311dec6dc9e5a685df4a341fcda24d0e02922b8aeabd23"
     },
     {
       "path": "estimate_geometry/from_video/contact/__init__.py",
@@ -11090,28 +11095,43 @@
     },
     {
       "path": "estimate_geometry/from_video/contact/demo.py",
-      "bytes": 1599,
-      "sha256": "c5a189c14849f16ffb8d84cbe9063f6b6bc831bba84a2024a47fb8afdf31a6ba"
+      "bytes": 1695,
+      "sha256": "7fbae5e72f3768f5b7533a01e262ba8324bcb66c932a88e7146cc554f578e3fd"
     },
     {
       "path": "estimate_geometry/from_video/contact/motion.py",
-      "bytes": 9699,
-      "sha256": "63ea4713557ebb8bd750507b487850f03f5c84e81f268b6b5fcb79ec4f5abace"
+      "bytes": 10280,
+      "sha256": "ce8eb2bb72165aeca933dcce959368ab9bf99397c0b53db3d38e2f440dbb6a12"
     },
     {
       "path": "estimate_geometry/from_video/contact/observations.json",
-      "bytes": 9344,
-      "sha256": "f7e15aa8fe5159152608119a2e8cb77491e0ecb09cc01258941eff007fd07a3d"
+      "bytes": 12696,
+      "sha256": "2ffe42ac7d9d14ea72d5a295b37a5b81019fea34beb1ab359042c98ee684a259"
     },
     {
       "path": "estimate_geometry/from_video/contact/responses.csv",
-      "bytes": 166526,
-      "sha256": "7181b02e2f98eb5ced22dddfa2b13ce06590960b05158dcecf1c719b8dd65ee7"
+      "bytes": 209524,
+      "sha256": "92113dd788bbaec979eacfa4e630ad0f957ad53b1be686fb622b4acd4ca1b90c"
+    },
+    {
+      "path": "estimate_geometry/from_video/contact/review.py",
+      "bytes": 3021,
+      "sha256": "7232a89d50d5c65a7ac0319fcb15835eb596a05242bf59f6f0a13ad324082306"
+    },
+    {
+      "path": "estimate_geometry/from_video/contact/review_inputs.json",
+      "bytes": 250,
+      "sha256": "a0bf2ebdcd281e0c31a3b08776227a3f0690db0903831cb0c147ec97b72cdbfd"
     },
     {
       "path": "estimate_geometry/from_video/contact/test_motion.py",
-      "bytes": 4858,
-      "sha256": "5fb29bbf336123b55aa4195527718aa41b4b4015ced4d9ffbc9174dbb83c2fab"
+      "bytes": 6163,
+      "sha256": "e045213ebc1c7a87b1e0c5fc9783d437973c4382a996fd1492f37c0c7916fc29"
+    },
+    {
+      "path": "estimate_geometry/from_video/contact/test_review.py",
+      "bytes": 2946,
+      "sha256": "ba09f3f1ef30c5f24b738ce71029874159f7c3a10ca6bc6da40bbb1da4c90236"
     },
     {
       "path": "estimate_geometry/from_video/pose/README.en.md",

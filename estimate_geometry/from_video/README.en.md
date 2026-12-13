@@ -25,6 +25,7 @@ python -m estimate_geometry.from_video.camera.demo --check
 python -m estimate_geometry.from_video.pose.demo --check
 python -m estimate_geometry.from_video.camera.sequence_demo --clip W --check
 python -m estimate_geometry.from_video.contact.demo
+python -m estimate_geometry.from_video.contact.review
 ```
 
 | Question | Given | Recomputed here |
@@ -32,7 +33,7 @@ python -m estimate_geometry.from_video.contact.demo
 | [How far above the road is the camera?](camera/README.en.md) | One 4K grayscale image and 3.50 m marking spacing | Detect dashes and poles, estimate focal length, road orientation and camera height |
 | [Where are both vehicles?](pose/README.en.md) | Same image, cached segmentation contours and known vehicle profiles | Estimate the camera, fit poses with two alternative shape models |
 | [What if only two dashed rows remain?](camera/README.en.md) | Line and pole readings and relative visual rotations for six clips | Use the solid borders, solve a lens per sequence and recover height at each exposure |
-| [Was acceleration due to contact?](contact/README.en.md) | Six motion traces and a simulation response table | Compare a near miss with two possible onset times and allow abstention |
+| [Was acceleration due to contact?](contact/README.en.md) | Eight motion traces and a simulation response table | Compare a near miss with two possible onset times and allow abstention |
 | [Did geometry and timing both pass?](benchmark/README.en.md) | Saved boxes, candidate decisions and simulator records | Recalculate per-car, per-step, per-clip and per-drive results |
 
 ## What happened on other roads?
@@ -40,6 +41,8 @@ python -m estimate_geometry.from_video.contact.demo
 With repeated height measurements, 14 existing clips from 12 drives passed the joint geometry and first-contact check. The same method passed only 2/4 on two other road sections. The two failures both lacked a third dashed row, leaving the camera unresolved. Using the solid boundaries recovered both clips. **Four subsequent drives also passed** after shifting the setup along that road and testing another road with similar markings. Two were near misses and two had their first contact at step 39.
 
 Four more challenging near-miss and light-contact clips all remained unresolved under a conservative decision policy. Geometry is evaluated at 21 of 100 steps per clip, including the first contact or the step of closest centres for a near miss. The [grouped results](benchmark/README.en.md) retain failures, abstentions and the original test before repair.
+
+**Does the fix transfer?** The original estimator abstained on AH because it required a sample outside the interval used by the motion calculation. Checking the actual interval recovered the first contact at step 40. We then translated both cars and the camera 2 m along the same road and recorded two new drives. Both procedures were run before reading the labels. The baseline passed 1/2 and the revised version passed 2/2. Only the contact in AJ needed the supplement. Run `contact.review` above to [compare both evaluations](contact/README.en.md).
 
 ## Assumptions and scope
 
